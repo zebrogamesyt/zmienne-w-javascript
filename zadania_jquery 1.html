@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ćwiczenia z JavaScript</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        section { margin-bottom: 30px; padding: 10px; border: 1px solid #ccc; }
+        input { margin: 5px 0; padding: 5px; width: 100px; }
+        button { margin: 5px 0; padding: 5px 10px; }
+        .result { margin-top: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Ćwiczenia z JavaScript</h1>
+
+
+<section>
+    <h3>1. Suma trzech liczb</h3>
+    <input type="number" id="sum1" placeholder="Liczba 1">
+    <input type="number" id="sum2" placeholder="Liczba 2">
+    <input type="number" id="sum3" placeholder="Liczba 3">
+    <br>
+    <button onclick="obliczSume()">Oblicz sumę</button>
+    <div class="result" id="wynikSuma"></div>
+</section>
+
+
+<section>
+    <h3>2. Średnia trzech liczb</h3>
+    <input type="number" id="avg1" placeholder="Liczba 1">
+    <input type="number" id="avg2" placeholder="Liczba 2">
+    <input type="number" id="avg3" placeholder="Liczba 3">
+    <br>
+    <button onclick="obliczSrednia()">Oblicz średnią</button>
+    <div class="result" id="wynikSrednia"></div>
+</section>
+
+
+<section>
+    <h3>3. Suma, różnica i iloczyn dwóch liczb</h3>
+    <input type="number" id="a1" placeholder="Liczba 1">
+    <input type="number" id="a2" placeholder="Liczba 2">
+    <br>
+    <button onclick="obliczDzialania()">Oblicz</button>
+    <div class="result" id="wynikDzialania"></div>
+</section>
+
+
+<section>
+    <h3>4. Pierwiastek kwadratowy</h3>
+    <input type="number" id="sqrtNumber" placeholder="Liczba">
+    <br>
+    <button onclick="obliczPierwiastek()">Oblicz pierwiastek</button>
+    <div class="result" id="wynikPierwiastek"></div>
+</section>
+
+
+<section>
+    <h3>5. Pole kwadratu</h3>
+    <input type="number" id="bokKwadratu" placeholder="Bok kwadratu">
+    <br>
+    <button onclick="poleKwadratu()">Oblicz pole</button>
+    <div class="result" id="wynikKwadrat"></div>
+</section>
+
+
+<section>
+    <h3>6. Pole prostopadłościanu</h3>
+    <input type="number" id="aProst" placeholder="a">
+    <input type="number" id="bProst" placeholder="b">
+    <input type="number" id="cProst" placeholder="c">
+    <br>
+    <button onclick="poleProstopadloscian()">Oblicz pole</button>
+    <div class="result" id="wynikProst"></div>
+</section>
+
+
+<section>
+    <h3>7. Pole i obwód koła</h3>
+    <input type="number" id="promien" placeholder="Promień">
+    <br>
+    <button onclick="poleObwodKola()">Oblicz</button>
+    <div class="result" id="wynikKolo"></div>
+</section>
+
+
+<section>
+    <h3>8. Koszt przejazdu 360 km (8 l/100 km)</h3>
+    <input type="number" id="cenaBenzyny1" placeholder="Cena benzyny (zł/l)">
+    <br>
+    <button onclick="kosztGdanskSzczecin()">Oblicz koszt</button>
+    <div class="result" id="wynikKoszt1"></div>
+</section>
+
+<section>
+    <h3>9. Koszt przejazdu (dowolna trasa)</h3>
+    <input type="number" id="cenaBenzyny2" placeholder="Cena benzyny (zł/l)">
+    <input type="number" id="dystans" placeholder="Dystans (km)">
+    <input type="number" id="spalanie" placeholder="Spalanie (l/100km)">
+    <br>
+    <button onclick="kosztTrasy()">Oblicz koszt</button>
+    <div class="result" id="wynikKoszt2"></div>
+</section>
+
+
+<section>
+    <h3>10. Zysk z lokaty (8% rocznie, podatek Belki 19%)</h3>
+    <input type="number" id="kwotaLokata" placeholder="Kwota (zł)">
+    <br>
+    <button onclick="zyskLokata()">Oblicz zysk</button>
+    <div class="result" id="wynikLokata"></div>
+</section>
+
+<script>
+    
+    function obliczSume() {
+        let n1 = Number(document.getElementById("sum1").value);
+        let n2 = Number(document.getElementById("sum2").value);
+        let n3 = Number(document.getElementById("sum3").value);
+        document.getElementById("wynikSuma").innerText = "Suma: " + (n1 + n2 + n3);
+    }
+
+    
+    function obliczSrednia() {
+        let n1 = Number(document.getElementById("avg1").value);
+        let n2 = Number(document.getElementById("avg2").value);
+        let n3 = Number(document.getElementById("avg3").value);
+        document.getElementById("wynikSrednia").innerText = "Średnia: " + ((n1 + n2 + n3) / 3);
+    }
+
+    
+    function obliczDzialania() {
+        let a = Number(document.getElementById("a1").value);
+        let b = Number(document.getElementById("a2").value);
+        let wynik = "Suma: " + (a + b) + "\nRóżnica: " + (a - b) + "\nIloczyn: " + (a * b);
+        document.getElementById("wynikDzialania").innerText = wynik;
+    }
+
+    
+    function obliczPierwiastek() {
+        let n = Number(document.getElementById("sqrtNumber").value);
+        document.getElementById("wynikPierwiastek").innerText = "Pierwiastek: " + Math.sqrt(n);
+    }
+
+    
+    function poleKwadratu() {
+        let bok = Number(document.getElementById("bokKwadratu").value);
+        document.getElementById("wynikKwadrat").innerText = "Pole: " + (bok * bok);
+    }
+
+    
+    function poleProstopadloscian() {
+        let a = Number(document.getElementById("aProst").value);
+        let b = Number(document.getElementById("bProst").value);
+        let c = Number(document.getElementById("cProst").value);
+        let pole = 2*(a*b + a*c + b*c);
+        document.getElementById("wynikProst").innerText = "Pole: " + pole;
+    }
+
+    
+    function poleObwodKola() {
+        let r = Number(document.getElementById("promien").value);
+        let pole = Math.PI * r * r;
+        let obwod = 2 * Math.PI * r;
+        document.getElementById("wynikKolo").innerText = "Pole: " + pole.toFixed(2) + ", Obwód: " + obwod.toFixed(2);
+    }
+
+    
+    function kosztGdanskSzczecin() {
+        let cena = Number(document.getElementById("cenaBenzyny1").value);
+        let dystans = 360;
+        let spalanie = 8;
+        let koszt = (dystans * spalanie / 100) * cena;
+        document.getElementById("wynikKoszt1").innerText = "Koszt przejazdu: " + koszt.toFixed(2) + " zł";
+    }
+
+    
+    function kosztTrasy() {
+        let cena = Number(document.getElementById("cenaBenzyny2").value);
+        let dystans = Number(document.getElementById("dystans").value);
+        let spalanie = Number(document.getElementById("spalanie").value);
+        let koszt = (dystans * spalanie / 100) * cena;
+        document.getElementById("wynikKoszt2").innerText = "Koszt przejazdu: " + koszt.toFixed(2) + " zł";
+    }
+
+    
+    function zyskLokata() {
+        let kwota = Number(document.getElementById("kwotaLokata").value);
+        let oprocentowanie = 0.08;
+        let podatekBelki = 0.19;
+        let zysk = kwota * oprocentowanie * (1 - podatekBelki);
+        document.getElementById("wynikLokata").innerText = "Zysk po roku: " + zysk.toFixed(2) + " zł";
+    }
+
+</script>
+
+</body>
+</html>
